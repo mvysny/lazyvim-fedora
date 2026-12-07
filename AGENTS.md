@@ -23,7 +23,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Invariants
 
-- **Scripts run from the repo root.** They reach siblings by relative path (`./install-fonts`, `cp *.lua`, `cp -r seeds/.`); from elsewhere they fail or copy nothing.
+- **Scripts run from the repo root.** They reach siblings by relative path (`./install-fonts`, `cp ./*.lua`, `cp -R seeds/.`); from elsewhere they fail or copy nothing.
 - **Each `install-*` runs standalone and is safe to re-run.** It either skips what is already installed or wipes its own state and redoes it; `install` only chains them.
 - **Every top-level `*.lua` is a LazyVim plugin spec.** `install-lazyvim` copies `*.lua` into `~/.config/nvim/lua/plugins/` wholesale.
 
@@ -45,8 +45,9 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Commands
 
-- `./install-alacritty`, then `./install` inside Alacritty — everything; run from the repo root. No tests, no CI.
+- `./install-alacritty`, then `./install` inside Alacritty — everything; run from the repo root.
 - `./install-fonts`, `./install-alacritty`, `./install-ruby`, `./install-lazyvim` — one part.
+- `shellcheck install install-*` — the lint; CI (`.github/workflows/ci.yml`) runs it plus the whole install in a Fedora container, x86_64 and aarch64, on push and weekly.
 
 ## Maintenance of this file
 

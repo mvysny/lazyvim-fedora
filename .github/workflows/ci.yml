@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # upstream (dnf packages, Nerd Fonts, LazyVim starter, plugins) can break us without a commit here
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck --version && shellcheck install install-*
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm] # x86_64 and aarch64
+    runs-on: ${{ matrix.runner }}
+    container: registry.fedoraproject.org/fedora:45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # what a stock Workstation already has: sudo, git, the font tools, ptyxis to be removed
+      - run: dnf install -y sudo git curl unzip fontconfig ptyxis
+      - uses: actions/checkout@v4
+      # the container runs as root; the scripts expect a normal user with sudo, like a Workstation login
+      - name: Create a non-root user with passwordless sudo
+        run: |
+          useradd -m tester
+          echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
+          chown -R tester "$PWD"
+      - name: install-alacritty exits 1 after a fresh install, by design
+        run: |
+          rc=0
+          sudo -iu tester bash -c "cd '$PWD' && ./install-alacritty" || rc=$?
+          test "$rc" -eq 1
+      - name: install
+        run: sudo -iu tester bash -c "cd '$PWD' && ./install"
+      - name: install again, it must be safe to re-run
+        run: sudo -iu tester bash -c "cd '$PWD' && ./install"
+      - name: LazyVim bootstraps, Ruby builds against OpenSSL
+        run: |
+          sudo -iu tester bash -c '
+            set -e
+            nvim --headless "+Lazy! sync" +qa
+            test -d ~/.local/share/nvim/lazy/catppuccin
+            ruby -ropenssl -e "puts OpenSSL::VERSION"
+          '

@@ -36,7 +36,7 @@ rm -rf ~/.config/nvim
 git clone https://github.com/LazyVim/starter ~/.config/nvim
 # Our plugin overrides: the light theme, the explorer and lazygit tweaks
 mkdir -p ~/.config/nvim/lua/plugins/
-cp *.lua ~/.config/nvim/lua/plugins/
+cp ./*.lua ~/.config/nvim/lua/plugins/
 
 # Enable LazyVim extras by writing lazyvim.json, the file :LazyExtras itself maintains, so they stay toggleable there.
 # Both version fields are needed: without "version" LazyVim migrates the file as the oldest format and double-prefixes

@@ -13,7 +13,7 @@ rm -rf ~/.config/alacritty/themes
 mkdir -p ~/.config/alacritty/themes
 git clone https://github.com/alacritty/alacritty-theme ~/.config/alacritty/themes
 
-cp -r seeds/. ~/
+cp -R seeds/. ~/
 
 echo -e "\n* Making Alacritty the default terminal"
 # Fedora's GNOME has no terminal shortcut, so add a custom one: Super+Enter runs alacritty.
@@ -23,15 +23,15 @@ kb_path=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/alacrit
 {
   keybindings=$(gsettings get $kb_schema custom-keybindings) &&
     for path in $(echo "$keybindings" | tr -d "[],'"); do
-      if [[ "$(gsettings get $kb_schema.custom-keybinding:$path binding)" == "'<Super>Return'" ]]; then kb_path=$path; fi
+      if [[ "$(gsettings get $kb_schema.custom-keybinding:"$path" binding)" == "'<Super>Return'" ]]; then kb_path=$path; fi
     done &&
     if [[ "$keybindings" != *"'$kb_path'"* ]]; then
       [[ "$keybindings" == "@as []" ]] && keybindings="['$kb_path']" || keybindings="${keybindings%]}, '$kb_path']"
       gsettings set $kb_schema custom-keybindings "$keybindings"
     fi &&
-    gsettings set $kb_schema.custom-keybinding:$kb_path name 'Alacritty' &&
-    gsettings set $kb_schema.custom-keybinding:$kb_path command 'alacritty' &&
-    gsettings set $kb_schema.custom-keybinding:$kb_path binding '<Super>Return'
+    gsettings set $kb_schema.custom-keybinding:"$kb_path" name 'Alacritty' &&
+    gsettings set $kb_schema.custom-keybinding:"$kb_path" command 'alacritty' &&
+    gsettings set $kb_schema.custom-keybinding:"$kb_path" binding '<Super>Return'
 } || echo "* WARN: couldn't add the Super+Enter shortcut but continuing"
 # swap the dock's terminal icon for Alacritty; a dock without one is left alone
 favorites=$(gsettings get org.gnome.shell favorite-apps) &&
