@@ -15,23 +15,20 @@ rm -rf ~/.local/state/nvim
 
 # Install basic tools
 echo -e "\n* Installing basic tools"
-sudo apt install git -y
+sudo dnf install -y git
 
 # LazyGit is awesome
 echo -e "\n* Installing lazygit"
-sudo apt install lazygit -y
+sudo dnf install -y lazygit
 
 # Install basic LazyVim dependencies
+# nvim-treesitter compiles its parsers with tree-sitter-cli (needs 0.26.1+) and a C compiler.
 echo -e "\n* Installing basic LazyVim dependencies"
-sudo apt install fzf ripgrep fd-find -y
-# Not tree-sitter-cli: nvim-treesitter needs 0.26.1+ and apt's is older, which makes :checkhealth fail;
-# with no tree-sitter on PATH, LazyVim installs the current release through mason instead.
+sudo dnf install -y fzf ripgrep fd-find tree-sitter-cli gcc
 
-# Install neovim. Need to install the one from snap:
-# apt-based is older and lazyvim requires 0.11+
+# Fedora's NeoVim is recent enough: LazyVim requires 0.11+
 echo -e "\n* Installing NeoVim"
-sudo apt autoremove --purge neovim -y
-sudo snap install nvim --classic
+sudo dnf install -y neovim
 
 # Configure LazyVim according to https://www.lazyvim.org/installation
 echo -e "\n* Configuring NeoVim for LazyVim"

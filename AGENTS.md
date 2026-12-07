@@ -1,15 +1,15 @@
-# LazyVim Ubuntu installer — AGENTS.md
+# LazyVim Fedora installer — AGENTS.md
 
 ## What this is
 
-Sets up [LazyVim](https://www.lazyvim.org) on Ubuntu.
+Sets up [LazyVim](https://www.lazyvim.org) on Fedora.
 Also prepares LazyVim for [Ruby](https://www.ruby-lang.org/en/) development.
 
 ## Promises
 
-- **Distro packages first.** Everything comes from Ubuntu's apt, snap only where apt's is too old; a direct download only when no package exists.
-- **One command on a fresh machine.** `./install` takes a stock Ubuntu 25.10+ to a working LazyVim + Ruby setup.
-- **amd64 and arm64 alike.** Nothing architecture-specific; a Raspberry Pi 5 is a first-class target.
+- **Distro packages first.** Everything comes from Fedora's dnf; a direct download only when no package exists.
+- **One command on a fresh machine.** `./install` takes a stock Fedora Workstation 45+ to a working LazyVim + Ruby setup.
+- **x86_64 and aarch64 alike.** Nothing architecture-specific.
 
 ## Design docs
 
@@ -31,11 +31,11 @@ Every fact lives in exactly one of these; the others link to it.
 
 - `install` — runs fonts, Alacritty, Ruby, LazyVim, in that order.
 - `install-fonts` — UbuntuMono and JetBrainsMono Nerd Fonts into `~/.local/share/fonts`.
-- `install-alacritty` — fonts, Alacritty from apt, the alacritty-theme repo, `seeds/` into `~`, Alacritty as the default terminal, removes gnome-terminal and ptyxis; exits 1 after a fresh install so `install` stops until rerun inside Alacritty.
-- `install-ruby` — skipped when Ruby is present; else wipes `~/.gem`, apt Ruby plus the headers and toolchain gems build against.
-- `install-lazyvim` — wipes all NeoVim state; apt tools, snap NeoVim, the LazyVim starter, our `*.lua`, the enabled extras written into `lazyvim.json`.
+- `install-alacritty` — fonts, Alacritty from dnf, the alacritty-theme repo, `seeds/` into `~`, Alacritty in the dock and on Super+Enter, removes gnome-terminal and ptyxis; exits 1 after a fresh install so `install` stops until rerun inside Alacritty.
+- `install-ruby` — skipped when Ruby is present; else dnf Ruby plus the headers and toolchain gems build against.
+- `install-lazyvim` — wipes all NeoVim state; dnf tools and NeoVim, the LazyVim starter, our `*.lua`, the enabled extras written into `lazyvim.json`.
 - `*.lua` — LazyVim plugin overrides: colorscheme, snacks explorer and lazygit.
-- `seeds/` — dotfiles mirroring `$HOME`, copied verbatim; today the Alacritty config and `xdg-terminals.list`.
+- `seeds/` — dotfiles mirroring `$HOME`, copied verbatim; today the Alacritty config.
 
 ## Conventions
 

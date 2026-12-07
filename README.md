@@ -1,19 +1,18 @@
-# LazyVim Ubuntu installer
+# LazyVim Fedora installer
 
-Sets up [LazyVim](https://www.lazyvim.org) on Ubuntu.
+Sets up [LazyVim](https://www.lazyvim.org) on Fedora.
 Also prepares LazyVim for [Ruby](https://www.ruby-lang.org/en/) development.
 
 Requirements:
 
-- Ubuntu 26.04 or newer
-- Both x86-64 (amd64) and arm64 works (tested on Ubuntu 25.10 for Raspberry PI 5)
+- Fedora Workstation 45 or newer
+- Both x86_64 and aarch64
 
 ## Installation procedure:
 
 > [!WARNING]
 > This deletes your existing NeoVim setup: `~/.config/nvim`, `~/.cache/nvim`, `~/.local/share/nvim`
-> and `~/.local/state/nvim`. When Ruby isn't installed yet it also deletes `~/.gem`, and when
-> Alacritty isn't installed yet it overwrites `~/.config/alacritty/alacritty.toml`.
+> and `~/.local/state/nvim`. When Alacritty isn't installed yet it overwrites `~/.config/alacritty/alacritty.toml`.
 
 Run the scripts from this directory:
 
@@ -28,14 +27,13 @@ In the order the scripts run:
 - Installs [Nerd Fonts](https://www.nerdfonts.com/) UbuntuMono and JetBrainsMono, which LazyVim needs to display all icons properly.
 - Installs the Alacritty terminal and makes it the default terminal
   - JetBrainsMono Nerd Font, the catppuccin-latte theme
-  - Ctrl+Alt+T, "Open in Terminal" and the dock icon open Alacritty
+  - Adds a Super+Enter shortcut that opens Alacritty, and puts Alacritty in the dock instead of the old terminal
   - Uninstalls gnome-terminal and ptyxis
 - Prepares NeoVim for Ruby development
-  - Installs [Ruby](https://mvysny.github.io/ruby/) from apt; gems go to `~/.gem`
+  - Installs [Ruby](https://mvysny.github.io/ruby/) from dnf, unless already installed
   - Installs other packages so that gems install and update successfully
-- Installs [NeoVim](https://neovim.io/) from snap, which is newer than the one in apt.
-  - Uninstalls apt NeoVim if installed
-  - Installs LazyGit and the LazyVim dependencies: fzf, ripgrep, fd-find
+- Installs [NeoVim](https://neovim.io/) from dnf
+  - Installs LazyGit and the LazyVim dependencies: fzf, ripgrep, fd-find, tree-sitter-cli, gcc
 - Sets up LazyVim from the [LazyVim starter](https://github.com/LazyVim/starter)
   - The catppuccin-latte theme, fullscreen LazyGit
   - Enables the Lazy Extras `lang.ruby` ([more info](https://www.lazyvim.org/extras/lang/ruby)), `test.core`, `dap.core`,

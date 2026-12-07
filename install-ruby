@@ -3,9 +3,6 @@ set -e -o pipefail
 [ -f "/usr/bin/ruby" ] && exit 0
 
 echo -e "\n* Installing Ruby"
-sudo apt install -y ruby ruby-bundler
-# to update openssl gem, you need to build C stuff from scratch and that requires ruby.h and other deps
-sudo apt install -y ruby-dev libssl-dev libffi-dev libyaml-dev
-# Also `make` and `gcc` are necessary
-sudo apt install -y make gcc
-
+# ruby-devel (ruby.h), gcc, make and redhat-rpm-config (the compiler flags Fedora's Ruby was built with)
+# let gems with C extensions build, e.g. when updating the openssl gem
+sudo dnf install -y ruby ruby-devel gcc gcc-c++ make redhat-rpm-config

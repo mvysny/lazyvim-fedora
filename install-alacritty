@@ -6,28 +6,42 @@ set -e -o pipefail
 
 # alacritty - recommended for lazyvim
 echo -e "\n* Installing Alacritty terminal"
-sudo apt install alacritty -y
+sudo dnf install -y alacritty git
 
 # Install Alacritty themes
 rm -rf ~/.config/alacritty/themes
 mkdir -p ~/.config/alacritty/themes
 git clone https://github.com/alacritty/alacritty-theme ~/.config/alacritty/themes
 
-# seeds/.config/xdg-terminals.list makes Alacritty the terminal GNOME opens (Ctrl+Alt+T, "Open in Terminal"):
-# since Ubuntu 25.10 GNOME launches terminals via xdg-terminal-exec, which reads that file first.
 cp -r seeds/. ~/
 
 echo -e "\n* Making Alacritty the default terminal"
-sudo update-alternatives --set x-terminal-emulator /usr/bin/alacritty
+# Fedora's GNOME has no terminal shortcut, so add a custom one: Super+Enter runs alacritty.
+# A custom shortcut already on Super+Enter (often one running ptyxis) is retargeted rather than duplicated.
+kb_schema=org.gnome.settings-daemon.plugins.media-keys
+kb_path=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/alacritty/
+{
+  keybindings=$(gsettings get $kb_schema custom-keybindings) &&
+    for path in $(echo "$keybindings" | tr -d "[],'"); do
+      if [[ "$(gsettings get $kb_schema.custom-keybinding:$path binding)" == "'<Super>Return'" ]]; then kb_path=$path; fi
+    done &&
+    if [[ "$keybindings" != *"'$kb_path'"* ]]; then
+      [[ "$keybindings" == "@as []" ]] && keybindings="['$kb_path']" || keybindings="${keybindings%]}, '$kb_path']"
+      gsettings set $kb_schema custom-keybindings "$keybindings"
+    fi &&
+    gsettings set $kb_schema.custom-keybinding:$kb_path name 'Alacritty' &&
+    gsettings set $kb_schema.custom-keybinding:$kb_path command 'alacritty' &&
+    gsettings set $kb_schema.custom-keybinding:$kb_path binding '<Super>Return'
+} || echo "* WARN: couldn't add the Super+Enter shortcut but continuing"
 # swap the dock's terminal icon for Alacritty; a dock without one is left alone
 favorites=$(gsettings get org.gnome.shell favorite-apps) &&
   gsettings set org.gnome.shell favorite-apps "$(echo "$favorites" | sed -E "s/'org\.gnome\.(Ptyxis|Terminal)\.desktop'/'Alacritty.desktop'/")" ||
   echo "* WARN: couldn't update the dock favorites but continuing"
 
 echo -e "\n* Uninstalling gnome-terminal and ptyxis"
-sudo apt remove gnome-terminal ptyxis -y
+# dnf skips whichever of the two isn't installed
+sudo dnf remove -y gnome-terminal ptyxis
 
 echo "- Close this terminal and open Alacritty, so that everything activates"
 echo "- Then re-run ./install inside Alacritty"
 exit 1
-
