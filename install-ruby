@@ -6,3 +6,7 @@ echo -e "\n* Installing Ruby"
 # ruby-devel (ruby.h), gcc, make and redhat-rpm-config (the compiler flags Fedora's Ruby was built with)
 # let gems with C extensions build, e.g. when updating the openssl gem
 sudo dnf install -y ruby ruby-devel gcc gcc-c++ make redhat-rpm-config
+
+# when updating gems, you'll need these
+sudo dnf install -y libyaml-devel libffi-devel
+
