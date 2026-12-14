@@ -42,7 +42,7 @@ cp ./*.lua ~/.config/nvim/lua/plugins/
 # Both version fields are needed: without "version" LazyVim migrates the file as the oldest format and double-prefixes
 # every extra; without "install_version" it assumes an old install and keeps the legacy picker/explorer defaults.
 echo -e "\n* Enabling LazyVim extras"
-extras=(coding.mini-surround coding.yanky dap.core lang.ruby test.core)
+extras=(coding.mini-surround coding.yanky dap.core lang.ruby test.core lang.markdown)
 # jdtls needs a JDK; without one lang.java only produces errors
 if command -v java >/dev/null; then
   extras+=(lang.java)
